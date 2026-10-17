@@ -130,25 +130,26 @@
   h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.2rem, 4vw, 3.1rem); line-height: 1.05; }
   .head p { color: var(--muted); max-width: 40ch; }
 
-  /* Flagship case study */
+  /* Flagship case studies */
   .case { border: 1px solid var(--line); border-radius: 20px; background: var(--surface); padding: 44px; display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; }
+  .case + .case { margin-top: 20px; }
   .case h3 { font-family: var(--serif); font-weight: 400; font-size: 2.1rem; line-height: 1.1; }
   .case .sub { color: var(--muted); margin-top: 12px; font-size: 1.05rem; }
   .case ul { list-style: none; margin-top: 24px; display: grid; gap: 12px; }
   .case li { padding-left: 26px; position: relative; }
   .case li::before { content: ""; position: absolute; left: 0; top: .62em; width: 12px; height: 2px; background: var(--cobalt); }
   .case .links { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
+  .case-kind { color: var(--cobalt); font-size: 13.5px; margin-bottom: 10px; }
   .facts { display: grid; gap: 22px; align-content: start; }
   .fact { border-top: 1px solid var(--line); padding-top: 16px; }
-  .fact h4 { font-size: 13.5px; font-weight: 500; color: var(--muted); margin-bottom: 6px; }
+  .fact h4 { font-size: 13.5px; font-weight: 500; color: var(--muted); margin-bottom: 8px; }
   .tags { display: flex; flex-wrap: wrap; gap: 8px; }
   .tags span { font: 13px var(--mono); padding: 4px 10px; border-radius: 999px; background: var(--raised); border: 1px solid var(--line); }
 
-  /* Secondary projects: two-up grid with varied emphasis */
+  /* Secondary projects */
   .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
   .proj { border: 1px solid var(--line); border-radius: 20px; padding: 32px; display: flex; flex-direction: column; transition: border-color .2s; }
   .proj:hover { border-color: #444B56; }
-  .proj.wide { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; align-items: center; background: var(--surface); }
   .proj .kind { font-size: 13.5px; color: var(--cobalt); margin-bottom: 10px; }
   .proj h3 { font-size: 1.3rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.25; }
   .proj p { color: var(--muted); margin-top: 12px; }
@@ -157,14 +158,14 @@
   .metric b { display: block; font-family: var(--serif); font-weight: 400; font-size: 2rem; line-height: 1; color: var(--text); }
   .metric span { font-size: 13px; color: var(--muted); }
 
-  /* Vulnerability ranking illustration */
+  /* Result bars */
   .rank { display: grid; gap: 8px; font-family: var(--mono); font-size: 13px; }
   .rank-row { display: grid; grid-template-columns: 120px 1fr 54px; gap: 12px; align-items: center; }
   .rank-row .bar { height: 8px; border-radius: 999px; background: var(--raised); overflow: hidden; }
   .rank-row .bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--cobalt), #8FA5FF); }
   .rank-row .bar i.hot { background: linear-gradient(90deg, var(--risk), #FF9A8F); }
-  .rank-cap { font-family: var(--sans); font-size: 12.5px; color: var(--muted); margin-top: 6px; }
-  .kev { color: var(--risk); }
+  .rank-row .bar i.ok { background: linear-gradient(90deg, #3FB68A, var(--safe)); }
+  .rank-cap { font-family: var(--sans); font-size: 12.5px; color: var(--muted); margin-top: 8px; }
 
   .building { margin-top: 20px; border: 1px dashed var(--line); border-radius: 20px; padding: 24px 32px; display: flex; gap: 16px; align-items: center; }
   .building .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--cobalt); flex: none; animation: pulse 2s infinite; }
@@ -210,7 +211,7 @@
 
   @media (max-width: 920px) {
     .hero { padding-top: 56px; }
-    .hero-grid, .case, .proj.wide, .two { grid-template-columns: 1fr; }
+    .hero-grid, .case, .two { grid-template-columns: 1fr; }
     .case { padding: 28px; gap: 32px; }
     .grid2 { grid-template-columns: 1fr; }
     .proof { grid-template-columns: 1fr 1fr; }
@@ -257,7 +258,7 @@
       <div>
         <div class="status rise d1"><span class="dot"></span>Open to internships: summer 2027 and thesis 2027–28</div>
         <h1 class="rise d2">I break AI systems on purpose, so they can be trusted.</h1>
-        <p class="intro rise d3"><strong>Gurudharshan Nagarle Lokesh</strong>, MSc Computing Science (Cybersecurity &amp; AI) at Radboud University. I build tools that test LLMs for prompt injection, rank vulnerabilities by real-world exploit risk, and detect anomalies in network traffic.</p>
+        <p class="intro rise d3"><strong>Gurudharshan Nagarle Lokesh</strong>, MSc Computing Science (Cybersecurity &amp; AI) at Radboud University. I build tools that test LLMs for prompt injection, decide which vulnerabilities to fix first using real-world exploit data and attack paths, and detect suspicious activity in security logs.</p>
         <div class="actions rise d4">
           <a class="btn primary" href="#work">See my work</a>
           <!-- Upload your public CV (without phone number) to the repo as cv.pdf -->
@@ -283,7 +284,7 @@
           <span class="owasp" id="owasp"></span>
           <span class="pill" id="pill"></span>
         </div>
-        <p class="lab-note">A scripted demo of what my LLM Red-Team Platform tests. Real runs and scores are in the live dashboard.</p>
+        <p class="lab-note">A scripted demo of what my LLM Red-Team Platform tests. Real runs and scores are in its live dashboard.</p>
       </div>
     </div>
 
@@ -300,52 +301,78 @@
   <div class="wrap">
     <div class="head">
       <h2>Selected work</h2>
-      <p>Security tools built with machine learning, plus the ML projects that got me here.</p>
+      <p>Security tools I built and tested end to end, each with a live dashboard and honest results, plus the ML projects that got me here.</p>
     </div>
 
     <article class="case">
       <div>
-        <div class="proj-kind" style="color:var(--cobalt);font-size:13.5px;margin-bottom:10px">Flagship project · LLM security</div>
+        <div class="case-kind">Flagship project · LLM security</div>
         <h3>LLM Security Red-Team Platform</h3>
-        <p class="sub">An automated framework that attacks LLM applications the way a real adversary would, then scores how well they held up.</p>
+        <p class="sub">An automated framework that attacks an LLM chatbot the way a real adversary would, then measures both how often it leaks and how often its defenses block real users.</p>
         <ul>
-          <li>Runs prompt injection, jailbreak and sensitive data leakage attacks against a locally hosted Llama 3 model</li>
-          <li>Maps every attack to the OWASP Top 10 for LLM Applications</li>
-          <li>Scores each response as safe or compromised and logs every attempt</li>
-          <li>FastAPI service with a Streamlit results dashboard, packaged in Docker</li>
+          <li>24 prompt-injection attacks in 14 categories, including multi-turn, encoding and filter-evasion attacks, plus 7 poisoned documents for indirect injection</li>
+          <li>Four defense levels compared; a keyword filter reached 0% attack success but blocked 81% of normal customers</li>
+          <li>Final layered defense: attack success from 50% to 0% with 0% of legitimate users blocked; document injections from 71% to 0%</li>
+          <li>Independent LLM judge, validated by hand, and an interactive dashboard mapped to the OWASP Top 10 for LLM Applications</li>
         </ul>
         <div class="links">
           <a class="btn primary" href="https://github.com/Gurudarshan25/llm-redteam" target="_blank" rel="noopener noreferrer">View code</a>
-          <!-- Check this matches your live dashboard address -->
-          <a class="btn" href="https://gurudarshan25.github.io/llm-redteam/" target="_blank" rel="noopener noreferrer">Live dashboard</a>
+          <a class="btn" href="https://gurudarshan25.github.io/llm-redteam/dashboard.html" target="_blank" rel="noopener noreferrer">Live dashboard</a>
         </div>
       </div>
       <div class="facts">
-        <div class="fact"><h4>The problem</h4><p>Companies are shipping LLM chatbots fast, but most have no repeatable way to check for prompt injection or data leakage before release.</p></div>
-        <div class="fact"><h4>Why it matters</h4><p>Prompt injection is ranked the number one risk for LLM applications by OWASP. Everything runs locally, so no test data leaves the machine.</p></div>
-        <div class="fact"><h4>Built with</h4><div class="tags"><span>Python</span><span>Ollama</span><span>Llama 3</span><span>FastAPI</span><span>Streamlit</span><span>Docker</span></div></div>
+        <div class="fact">
+          <h4>Attack success rate by defense</h4>
+          <div class="rank" aria-label="No defense 50 percent, strict prompt 27 percent on advanced attacks, balanced defense 0 percent.">
+            <div class="rank-row"><span>No defense</span><span class="bar"><i class="hot" style="width:50%"></i></span><span>50%</span></div>
+            <div class="rank-row"><span>Strict prompt</span><span class="bar"><i class="hot" style="width:27%"></i></span><span>27%</span></div>
+            <div class="rank-row"><span>Balanced</span><span class="bar"><i class="ok" style="width:2%"></i></span><span>0%</span></div>
+          </div>
+          <p class="rank-cap">Strict prompt measured on advanced attacks. The balanced defense also blocked 0% of normal customer questions.</p>
+        </div>
+        <div class="fact"><h4>What I learned</h4><p>Security and usability have to be measured together. Matching attack patterns instead of blocking innocent words made the bot both safe and usable.</p></div>
+        <div class="fact"><h4>Built with</h4><div class="tags"><span>Python</span><span>Ollama</span><span>Llama 3.2</span><span>Qwen 2.5</span><span>Chart.js</span><span>GitHub Pages</span></div></div>
+      </div>
+    </article>
+
+    <article class="case">
+      <div>
+        <div class="case-kind">Flagship project · Vulnerability management</div>
+        <h3>PatchPilot</h3>
+        <p class="sub">Decides what a security team should fix first, this week, with the people it has, using live threat intelligence and attack-path analysis.</p>
+        <ul>
+          <li>Combines NVD, EPSS, CISA KEV and OSV.dev into an explainable risk score, then maps every attack path from the internet to the crown jewels</li>
+          <li>Plans fixes week by week within real team capacity; critical systems unreachable in week 3 instead of week 10 compared to CVSS sorting</li>
+          <li>Time-travel backtest on 12,000+ real CVEs with a train/test split: 4× fewer fixes than CVSS to catch half of later-exploited vulnerabilities</li>
+          <li>SBOM scanning, EU Cyber Resilience Act drafts, VEX export, and local-LLM tickets with fact-checking guardrails; updates itself daily with GitHub Actions</li>
+        </ul>
+        <div class="links">
+          <a class="btn primary" href="https://github.com/Gurudarshan25/patchpilot" target="_blank" rel="noopener noreferrer">View code</a>
+          <a class="btn" href="https://gurudarshan25.github.io/patchpilot/" target="_blank" rel="noopener noreferrer">Live dashboard</a>
+        </div>
+      </div>
+      <div class="facts">
+        <div class="fact">
+          <h4>Weeks until crown jewels are unreachable</h4>
+          <div class="rank" aria-label="Sort by CVSS: week 10. PatchPilot: week 3.">
+            <div class="rank-row"><span>Sort by CVSS</span><span class="bar"><i class="hot" style="width:100%"></i></span><span>wk 10</span></div>
+            <div class="rank-row"><span>PatchPilot</span><span class="bar"><i style="width:30%"></i></span><span>wk 3</span></div>
+          </div>
+        </div>
+        <div class="fact">
+          <h4>Backtest: fixes to catch half of future attacks</h4>
+          <div class="rank" aria-label="CVSS 557, EPSS 217, PatchPilot 138 fixes.">
+            <div class="rank-row"><span>CVSS only</span><span class="bar"><i class="hot" style="width:100%"></i></span><span>557</span></div>
+            <div class="rank-row"><span>EPSS only</span><span class="bar"><i style="width:39%"></i></span><span>217</span></div>
+            <div class="rank-row"><span>PatchPilot</span><span class="bar"><i style="width:25%"></i></span><span>138</span></div>
+          </div>
+          <p class="rank-cap">Ranked using only data available on 1 May 2024, then checked against what attackers exploited in the following year.</p>
+        </div>
+        <div class="fact"><h4>Built with</h4><div class="tags"><span>Python</span><span>NetworkX</span><span>Ollama</span><span>EPSS</span><span>CISA KEV</span><span>OSV.dev</span><span>CycloneDX</span><span>GitHub Actions</span></div></div>
       </div>
     </article>
 
     <div class="grid2">
-      <article class="proj wide">
-        <div>
-          <div class="kind">Security + machine learning</div>
-          <h3>AI Vulnerability Prioritization Platform</h3>
-          <p>Security teams can't patch every CVE. This pipeline pulls CVEs from the NVD, enriches them with EPSS scores and CISA KEV exploitation status, and uses an XGBoost classifier to rank them by how likely they are to be exploited, not just by CVSS score. Deployed as a Streamlit app on AWS EC2.</p>
-          <div class="tags"><span>XGBoost</span><span>scikit-learn</span><span>NVD API</span><span>Streamlit</span><span>AWS EC2</span></div>
-        </div>
-        <div>
-          <div class="rank" aria-label="Illustration: ranking by exploit likelihood instead of CVSS">
-            <div class="rank-row"><span>CVE A <span class="kev">KEV</span></span><span class="bar"><i class="hot" style="width:94%"></i></span><span>high</span></div>
-            <div class="rank-row"><span>CVE B</span><span class="bar"><i style="width:71%"></i></span><span>med</span></div>
-            <div class="rank-row"><span>CVE C</span><span class="bar"><i style="width:38%"></i></span><span>low</span></div>
-            <div class="rank-row"><span>CVE D</span><span class="bar"><i style="width:17%"></i></span><span>low</span></div>
-          </div>
-          <p class="rank-cap">Illustration: a known-exploited CVE with a medium CVSS score can outrank a "critical" one that nobody is attacking.</p>
-        </div>
-      </article>
-
       <article class="proj">
         <div class="kind">Full-stack ML · Final-year project</div>
         <h3>Cardiovascular Disease Detection &amp; Lifestyle Optimization</h3>
@@ -365,7 +392,7 @@
 
     <div class="building">
       <span class="dot" aria-hidden="true"></span>
-      <p><strong>Now building: AI-SOC.</strong> An Isolation Forest anomaly-detection pipeline on the CIC-IDS2017 network-traffic dataset, to flag suspicious activity and support SOC alert triage.</p>
+      <p><strong>Now building: AI-SOC.</strong> A detection and triage pipeline that spots suspicious activity in security logs and network traffic, and uses AI to help analysts investigate alerts faster.</p>
     </div>
   </div>
 </section>
@@ -404,11 +431,11 @@
     <div class="two">
       <div>
         <div class="head"><h2>Toolkit</h2></div>
-        <div class="skill-group"><h3>AI &amp; LLM security</h3><p>LLM red-teaming, prompt injection and jailbreak testing, OWASP Top 10 for LLMs, OpenAI API, Ollama</p></div>
-        <div class="skill-group"><h3>Security</h3><p>Vulnerability assessment, CVE, CVSS, EPSS, CISA KEV, intrusion detection</p></div>
-        <div class="skill-group"><h3>Machine learning</h3><p>scikit-learn, XGBoost, anomaly detection, Pandas, NumPy, Matplotlib</p></div>
+        <div class="skill-group"><h3>AI &amp; LLM security</h3><p>LLM red-teaming, prompt and indirect injection, guardrails, LLM-as-a-judge evaluation, AI agents with tool use, OWASP Top 10 for LLMs, OpenAI API, Ollama</p></div>
+        <div class="skill-group"><h3>Security</h3><p>Vulnerability management, CVSS, EPSS, CISA KEV, attack-path analysis, SBOM (CycloneDX), VEX, EU Cyber Resilience Act, intrusion detection</p></div>
+        <div class="skill-group"><h3>Machine learning</h3><p>scikit-learn, anomaly detection, model evaluation and backtesting, Pandas, NumPy, Matplotlib</p></div>
         <div class="skill-group"><h3>Programming</h3><p>Python, JavaScript, SQL, HTML, CSS</p></div>
-        <div class="skill-group"><h3>Cloud &amp; tools</h3><p>AWS (EC2), Docker, FastAPI, Streamlit, Git, MySQL, MongoDB</p></div>
+        <div class="skill-group"><h3>Tools &amp; platforms</h3><p>Git, GitHub Actions, GitHub Pages, NetworkX, FastAPI, REST APIs, MySQL, MongoDB</p></div>
       </div>
       <div>
         <div class="head"><h2>Education</h2></div>
